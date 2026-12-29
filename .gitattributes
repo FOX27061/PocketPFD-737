@@ -1,0 +1,4 @@
+# Preserve the exact source bytes and license notices included in the release archive.
+* -text
+Source/vendor/** linguist-vendored
+*.md text eol=lf

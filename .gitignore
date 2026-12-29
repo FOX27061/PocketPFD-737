@@ -1,0 +1,33 @@
+# Local Windows builds, generated resources and toolchains
+/bin/
+/dist/
+/reports/
+/SDK/
+/compiler/
+/Source/bin/
+/Source/pocket.ico
+*.exe
+*.xpl
+*.dll
+*.obj
+*.pdb
+*.lib
+*.zip
+__pycache__/
+*.py[cod]
+.zig-cache/
+node_modules/
+# Private simulator captures, logs and session data
+*.png
+*.jpeg
+*.jpg
+*.acf
+*.dds
+*.log
+Log.txt
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

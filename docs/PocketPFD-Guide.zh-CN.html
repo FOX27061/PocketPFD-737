@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketPFD 737 · 安装与使用</title>
+<style>
+:root{color-scheme:light;--ink:#132732;--accent:#006f65;--gray:#4c6270;--line:#d7e1e3}
+*{box-sizing:border-box}body{margin:0;background:#eef2f3;color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}main{max-width:980px;margin:24px auto 60px;background:white;box-shadow:0 5px 32px #2030300a;border-radius:16px;overflow:hidden}
+header{background:#0a1c25;color:white;padding:32px 44px 36px}header small{letter-spacing:1.8px;font:600 13px/1.5 Arial;color:#69e2c8}h1{font-size:clamp(30px,5vw,44px);line-height:1.23;margin:8px 0 12px;letter-spacing:-1px}header p{color:#c5d7df;margin:0}
+section,footer{padding:24px 44px}section+section,footer{border-top:1px solid var(--line)}h2{font-size:23px;line-height:1.4;margin:0 0 17px}h3{font-size:17px;margin:14px 0 5px}p{margin:6px 0 14px}code,kbd{font:500 .92em/1.6 Consolas,monospace;background:#edf3f5;color:#153f50;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+ol{padding:0;list-style:none;counter-reset:li}ol li{position:relative;padding:0 0 12px 42px;margin:6px 0;counter-increment:li}ol li:before{content:counter(li);position:absolute;left:0;top:3px;text-align:center;background:#d7f6ee;color:#005c53;width:28px;height:28px;line-height:28px;font-weight:700;border-radius:50%}
+li p{color:var(--gray);margin:4px 0}a{color:var(--accent)}.tip{padding:12px 16px;margin:12px 0;background:#edf9f5;border-left:4px solid #20a68b}.warning{border-left-color:#d58d32;background:#fff7e9}.path{display:block;padding:9px 13px;margin:7px 0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:22px;align-items:center}figure{margin:0}figcaption,footer{font-size:13px;color:var(--gray)}img{width:100%;height:auto;border-radius:8px;display:block}figcaption{margin:7px 0}dl{display:grid;grid-template-columns:22% 1fr;margin:6px 0}dt,dd{padding:13px 0;border-top:1px solid var(--line);margin:0}dt{font-weight:650;padding-right:12px}dd{color:#38505f}footer{background:#f7fafb}footer h2{font-size:17px;color:var(--ink)}footer p{margin:8px 0}.text{overflow-wrap:anywhere}
+@media(max-width:720px){main{margin:0;border-radius:0}section,header,footer{padding:23px 18px}.grid,dl{display:block}dd{border-top:0;padding:0 0 12px}dt{padding:12px 0 4px}h2{font-size:21px}ol li{padding-left:37px}}
+@media print{body{font-size:11pt;background:white;line-height:1.5}main{box-shadow:none;margin:0;max-width:100%}header{background:white;color:#123844;border-bottom:2px solid #123844}header p,header small{color:#345d70}header,section,footer{padding:13px 0}h2,h3,dt{break-after:avoid}dd,li,.grid,.tip,footer{break-inside:avoid}a{text-decoration:none}}
+@media screen{
+:root{--ink:#18252c;--accent:#185547;--gray:#48545c;--line:#d2d7d9}
+body{background:linear-gradient(148deg,#34393f,#1d2126);background-attachment:fixed}
+main{border-radius:7px;box-shadow:0 4px 25px #0008;border:1px solid #111}
+header{position:relative;background:linear-gradient(157deg,#596064,#3b4147);border-bottom:5px solid #24282b;
+box-shadow:inset 0 2px #898e8e,inset 0 -2px #343839;color:#f7f4e4;text-shadow:0 1px 2px #000}
+header:before,header:after{position:absolute;content:"";width:9px;height:9px;top:11px;left:12px;border-radius:50%;border:1px solid #1a1c1d;background:linear-gradient(135deg,#74787b 40%,#1e2325 45%,#1d2024 55%,#666b6e 60%,#141718);box-shadow:0 1px 1px #b0b4b5}
+header:after{left:auto;right:12px}
+header p{color:#ebeee8}
+header small{display:inline-block;padding:7px 12px;background:#191e1b;color:#b6f5a6;box-shadow:inset 0 1px 3px black,0 1px 1px #a1a4a5;border:1px solid #121615;border-radius:2px;letter-spacing:1.3px}
+li:before,ol li:before,kbd{background:linear-gradient(#474a4c,#242729);color:#f5f3e4;border:1px solid #101416;box-shadow:inset 1px 1px #ffffff42,0 2px #101112,0 3px 3px #0004}
+kbd{display:inline-block;font:700 .91em/1.65 Arial,"Microsoft YaHei",sans-serif;min-width:52px;padding:3px 9px 5px;border-radius:4px;letter-spacing:.035em;text-align:center}
+code{color:#273a44;background:#e9edef}
+code.path{color:#f6f5e4;background:#242a2d;border:1px solid #111719;box-shadow:inset 1px 2px 3px #141617}
+.tip{background:#eef4ed;border-left-color:#527453}
+.warning{background:#fff3dc;border-left-color:#c58625}
+}
+@media screen and (max-width:720px){main{border-radius:0}header small{letter-spacing:.02em;padding:5px 8px;margin-top:7px;font-size:12px}}
+</style></head>
+<body><main>
+<header><small>POCKETPFD 737　/　WINDOWS x64　·　4.2.0</small>
+<h1>在手机和平板上使用 737 仪表</h1>
+<p>X‑Plane 12　·　Zibo 737 和 LevelUp 737　·　原画多屏与 EFB、FMC、MCP 触控</p></header>
+<section><h2>第一次连接</h2>
+<ol>
+<li><b>安装或升级插件</b>
+<p>退出 X‑Plane，运行 <code>PocketPFD-Setup.exe</code>。选择包含 <code>X-Plane.exe</code> 的文件夹，点击“安装插件”。如果已经装好 4.2.0，可以直接启动游戏。下面是一个安装目录示例</p>
+<code class="path">D:\X-Plane 12</code></li>
+<li><b>进入已通电的驾驶舱</b>
+<p>加载 Zibo 或 LevelUp 737，确认机模屏幕已亮。将鼠标移到电脑屏幕顶部，打开 <b>Plugins → PocketPFD 737</b>。手机上无需安装专用应用。</p></li>
+<li><b>选连接方式，用手机扫码配对</b>
+<p>使用同一可信局域网时，选 <b>Connect phone / tablet (QR)</b>。使用数据线时，先按下文开启 USB 网络共享，再选 <b>Connect by USB cable (QR)</b>。用系统相机扫码并在手机浏览器打开链接。每台要操作机模的设备都需要扫码。</p></li>
+<li><b>全屏显示，轻触唤出工具栏</b>
+<p>新设备默认显示机长 PFD 和 ND。轻触仪表申请全屏，再点一次显示工具栏。约 3 秒不操作，工具栏就会收起，仪表继续刷新。选屏面板约 12 秒后收起，也可点“完成”。小平板 EFB 上请用长按唤出工具栏。</p></li>
+</ol>
+<div class="tip"><b>能看到画面，但按键没反应？</b> 直接输入局域网网址是只读模式。请扫描本次运行的配对二维码，确认显示“EFB 可控”或控制面板右上角的“可控”。重启模拟器、停止并重新共享后都要重新扫码。升级前已打开的网页请刷新后再配对。</div>
+</section>
+<section><h2>选屏与小平板 EFB</h2>
+<dl>
+<dt>快速切换</dt><dd>在“仪表”页点“选屏”，选 <b>EFB 单屏</b> 或 <b>PFD + EFB</b>，再点“完成”。也可以点“单选”，在辅助显示里点“机载平板 EFB”。</dd>
+<dt>直接点按</dt><dd>配对后直接点原画上的菜单、行键、检查单、前后页箭头、返回、主页或弹出的数字键盘。可左右滑动翻页。长按约半秒调出工具栏。若平板已关机且机模允许启动，点 <b>EFB PWR</b>。请等待机模开机完成。</dd>
+<dt>控制范围</dt><dd>系统按机模当前页面启用按键。数字键盘打开时，普通菜单暂时锁定。切页时请等新画面出现。支持 Zibo 和 LevelUp 的原生 EFB。</dd>
+<dt>AviTab 地图</dt><dd>如已安装兼容的 AviTab，在小平板上点 <b>AVITAB → MAP</b>。滑动可分步平移，长按调出 <b>− / +</b> 缩放、方向和 <b>CTR</b> 居中键。用原画底部的 BACK 或 HOME 返回。这些操作依赖 AviTab 提供的命令。第三方应用内部不支持任意坐标点按、键盘输入或捏合。底图和航图的可用性由电脑端的 AviTab 决定。若已经显示飞机标记、坐标和缩放级别，但底图仍为黑色，请先核对电脑端相同位置的 AviTab。PocketPFD 只传送机模原画，不额外下载地图。工具栏挡住 HOME 时，点右下角的收起键或等它自动隐藏。</dd>
+<dt>自由组合</dt><dd>从 27 块显示区域中任选，按点选顺序排列。用“调整排布”修改顺序、每行数量或上下翻转。不同手机和平板各自保存布局。选屏里的“双 CDU”适合并排查看左右屏，操作时请进入 FMC。未通电或未安装的设备可能显示黑屏。</dd>
+<dt>显示原理</dt><dd>显示内容直接取自机模面板，按原比例排列。PFD、ND、上下 DU、CDU、MCP 数字窗和 EFB 都保留原始像素。机模的黑屏、自检、亮度和提示也会同步。不同长宽比可能留有黑边。</dd>
+</dl></section>
+<section><h2>737 风格的 FMC 与 MCP 操作</h2>
+<dl>
+<dt>左右 FMC</dt><dd>在工具栏点 <b>FMC</b>，用“左 / 右”选择对应 CDU。按屏幕左右两边的短横线选行。每侧 69 个按键，包括字母和数字键、功能键、翻页及执行键。转成横屏时键盘移到显示区旁边。</dd>
+<dt>拨杆和断开杆</dt><dd>切到 <b>MCP</b>，点按或竖向拨动两侧 F/D、A/T ARM 和 DISENGAGE。拨杆会随手指移动，松开后对准档位，同向重复拨动不会反向切换。以机模实际回读为准。</dd>
+<dt>旋钮和模式</dt><dd>点旋钮旁的 − / + 微调，长按可连调。BANK ANGLE 单独调节。宽屏适合查看整个 MCP。指示灯来自机模，按键后能否接通某模式取决于当前飞行条件。</dd>
+<dt>回到仪表</dt><dd>点击“仪表”恢复刚才的屏幕组合。离开页面、掉线或原画停更时停止连调。多台设备可以查看同一块仪表，请避免同时调节同一控制器。</dd>
+</dl></section>
+<section><h2>机外视角和帧率</h2>
+<p>在电脑的 <b>Plugins → PocketPFD 737</b> 里选视角。仪表来自当前飞行，外部相机不需要手机重建仪表。</p>
+<dl>
+<dt>自动接续</dt><dd><b>Live outside: On</b> 默认开启。有设备观看且 X‑Plane 原生追踪或环绕停止绘制面板时，插件会换到对应的实时相机。视角和控制手感可能稍有变化。关闭自动接续，或所有设备离开片刻后，自动接管的相机会交还给模拟器。</dd>
+<dt>手动选择</dt><dd>在菜单里选择 <b>Live view: Chase</b>（追踪）、<b>Left wing</b>（左侧）、<b>Right wing</b>（右侧）、<b>Front</b>（机头）或 <b>Orbit</b>（自动环绕）。用 <b>Return to cockpit</b> 回驾驶舱。键盘和摇杆可搜索 <code>pocketpfd/view</code> 自行绑定。</dd>
+<dt>遇到画面暂停</dt><dd>塔台、自由相机、VR 或第三方相机独占时，X‑Plane 可能停止绘制仪表。页面若保留最后一帧，会显示暂停提示并锁住控制。请切到上述实时视角或回驾驶舱，必要时点 <b>Refresh cockpit capture</b>。</dd>
+<dt>调整负载</dt><dd>点击 <b>Capture</b> 依次选择 Auto、60、30、20 帧上限。自动模式按取图面积设为 60、45、30 或 20 帧。原画没有变化就不重复发送。实际帧率还受模拟器、设备和带宽影响。多屏卡顿可减少屏幕数量或改为 30、20 帧。</dd>
+</dl></section>
+<section><h2>用 USB 数据线连接</h2>
+<p>请使用可传数据的线。插上仅充电线无法连接。下列方式使用同一套仪表、组合和控制功能。开启手机网络共享可能让电脑消耗蜂窝流量。</p>
+<dl>
+<dt>Android</dt><dd>插线后开启手机的 <a href="https://support.google.com/android/answer/9059108?hl=zh-Hans" rel="noreferrer">USB 网络共享</a>。Windows 识别网络后，在插件菜单点 <b>Connect by USB cable (QR)</b>，扫描弹出的二维码。此方式无需 USB 调试。</dd>
+<dt>iPhone 和蜂窝版 iPad</dt><dd>若设备和运营商支持 <a href="https://support.apple.com/zh-cn/111785" rel="noreferrer">USB 个人热点</a>，开启“允许其他人加入”，连接电脑并根据系统提示信任电脑。Windows 可能需要“Apple 设备”应用或 iTunes。然后用 USB 菜单扫码。仅 Wi-Fi 版 iPad 请使用局域网。</dd>
+<dt>安卓免热点直连</dt><dd>不提供 USB 共享的安卓平板可改用压缩包内的 <code>PocketPFD-Android-USB.exe</code> 和 Google 官方 <a href="https://developer.android.com/tools/releases/platform-tools" rel="noreferrer">Platform-Tools</a>。先启动模拟器并开启共享，只连接一台安卓设备。开启 USB 调试，仅授权本人信任的电脑。在助手里选择 <code>adb.exe</code>，保留窗口，用设备浏览器打开助手显示的本地地址，可直接控制。结束时先点“确定”撤销转发，再拔线并关闭 USB 调试。使用期间请勿更换设备。</dd>
+<dt>USB 未检测到</dt><dd>出现 WAITING FOR USB 时，检查数据线、手机开关、驱动和 Windows 网络适配器。若网卡名称未被识别，可以用 <b>Next address / refresh</b> 切到 USB 网卡的地址。网络连接方式改变后，请用新二维码配对。</dd>
+</dl>
+<div class="tip warning"><b>连接安全</b>　只在可信网络使用。插件在 TCP 7371–7379 之间选择一个可用端口，HTTP 传输未加密。不要把端口映射到公网，不要转发配对二维码。选择 <b>Stop sharing</b> 可断开连接并注销配对。Windows 防火墙如有提示，请仅允许可信专用网络。</div></section>
+<footer><h2>其他帮助</h2>
+<p>浏览器限制全屏时可尝试“添加到主屏幕”后打开。系统若自动锁屏，请按需调整设备的自动锁定时间。页面只能在浏览器许可时保持常亮。</p>
+<p>手动安装时，将压缩包里的 PocketPFD 文件夹放入 <code>Resources\plugins</code>。最终应有 <code class="path">Resources\plugins\PocketPFD\win_x64\PocketPFD.xpl</code> 卸载前先退出模拟器，再移走插件文件夹。源码和独立助手无需复制进模拟器目录。</p>
+<p>PocketPFD 737　·　Windows x64　·　仅供模拟飞行　·　4.2.0</p></footer></main></body></html>
