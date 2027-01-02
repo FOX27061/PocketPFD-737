@@ -1,5 +1,7 @@
 # PocketPFD 737
 
+**简体中文** · [English](README.en.md) · [Download English installer](https://github.com/FOX27061/PocketPFD-737/releases/download/v4.2.0/PocketPFD-Setup-EN.exe)
+
 把 X-Plane 12 里 **Zibo 737 / LevelUp 737** 的真实仪表画面送到手机和平板。电脑端安装一个 Windows x64 插件，移动端用浏览器扫码打开，默认显示机长 PFD 和 ND。
 
 **Windows x64 · X-Plane 12 · v4.2.0**　[下载 Windows 安装器](https://github.com/FOX27061/PocketPFD-737/releases/download/v4.2.0/PocketPFD-Setup.exe)　·　[完整安装包](https://github.com/FOX27061/PocketPFD-737/releases/download/v4.2.0/PocketPFD-737-v4.2.0-Win64.zip)　·　[所有下载](https://github.com/FOX27061/PocketPFD-737/releases/tag/v4.2.0)　·　[快速开始](docs/README-快速开始.txt)　·　[构建和测试](Source/BUILD.md)

@@ -1,6 +1,7 @@
 # Local Windows builds, generated resources and toolchains
 /bin/
 /dist/
+/build-en/
 /reports/
 /SDK/
 /compiler/
